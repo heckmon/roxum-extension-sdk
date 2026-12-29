@@ -1,3 +1,1 @@
-declare module "roxum" {
-  export * from "@roxum/extension-sdk";
-}
+/// <reference path="./txiki.d.ts" />

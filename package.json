@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.cli.json",
     "build": "rm -rf dist && bun run build:cli && bun run build:types",
     "build:cli": "bun build src/cli/roxum-dev.ts --outdir dist/cli --target node --external ws --external esbuild",
-    "build:types": "tsc -p tsconfig.json && shx cp src/ambient.d.ts src/txiki.d.ts dist/",
+    "build:types": "tsc -p tsconfig.json && shx cp src/ambient.d.ts src/txiki.d.ts src/roxum.d.ts dist/",
     "prepublishOnly": "bun run typecheck && bun run build"
   },
   "dependencies": {

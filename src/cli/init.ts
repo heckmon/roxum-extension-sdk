@@ -22,7 +22,7 @@ export async function initProject(dirArg: string | undefined, force: boolean): P
       private: true,
       type: "module",
       scripts: {
-        typecheck: "tsc -p tsconfig.json --noEmit && tsc -p panels/tsconfig.json --noEmit",
+        typecheck: "tsc -p tsconfig.json --noEmit",
         dev: "roxum-dev --project .",
       },
       roxum: {
@@ -43,31 +43,20 @@ export async function initProject(dirArg: string | undefined, force: boolean): P
         target: "ES2022",
         module: "ESNext",
         moduleResolution: "Bundler",
-        lib: ["ES2022"],
+        lib: ["ES2022", "DOM", "DOM.Iterable"],
         strict: true,
         noEmit: true,
         skipLibCheck: true,
         types: [],
+        paths: {
+          roxum: ["./node_modules/@roxum/extension-sdk/dist/roxum.d.ts"],
+        },
       },
       include: [
         "src",
         "node_modules/@roxum/extension-sdk/dist/ambient.d.ts",
-        "node_modules/@roxum/extension-sdk/dist/txiki.d.ts",
       ],
       exclude: ["panels", "dist", "node_modules"],
-    }, null, 2) + "\n",
-
-    // Webview code runs in the browser, so it needs DOM types, not txiki.
-    "panels/tsconfig.json": JSON.stringify({
-      compilerOptions: {
-        target: "ES2022",
-        lib: ["ES2022", "DOM"],
-        strict: true,
-        noEmit: true,
-        skipLibCheck: true,
-        types: [],
-      },
-      include: ["."],
     }, null, 2) + "\n",
 
     "src/extension.ts": `import * as roxum from "roxum";
