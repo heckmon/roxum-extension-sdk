@@ -8,6 +8,6 @@ export interface ExtensionContext {
   subscriptions: Disposable[]
   /**
    * The unique identifier for the extension.
-   */
+   */ 
   extensionId: string
 }
