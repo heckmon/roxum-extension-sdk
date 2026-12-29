@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { CLI_VERSION, HELP, parseCliArgs } from "./args";
+import { initProject } from "./init";
 import { run } from "./run";
 
-function main(): void {
+async function main(): Promise<void> {
   let options;
   try {
     options = parseCliArgs(process.argv.slice(2));
@@ -22,10 +23,27 @@ function main(): void {
     return;
   }
 
-  run(options).catch((error: unknown) => {
-    console.error(error);
-    process.exit(1);
-  });
+  const [command, target, ...extra] = options.positionals;
+
+  if (command === "init") {
+    if (extra.length > 0) {
+      console.error("roxum-dev: init takes at most one directory");
+      process.exit(2);
+    }
+    await initProject(target, options.force);
+    return;
+  }
+
+  if (command !== undefined) {
+    console.error(`roxum-dev: unknown command "${command}"`);
+    console.error("Run 'roxum-dev --help' for usage.");
+    process.exit(2);
+  }
+
+  await run(options);
 }
 
-main();
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});

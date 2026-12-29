@@ -8,13 +8,15 @@ export interface CliOptions {
   token: string | undefined;
   project: string;
   watch: boolean;
+  force: boolean;
   help: boolean;
   version: boolean;
+  positionals: string[];
 }
 
-export const HELP = `Usage: roxum-dev [options]
-
-Serve an extension project to a Roxum app and push it on save.
+export const HELP = `Usage:
+  roxum-dev [options]            serve and push the project in --project
+  roxum-dev init [dir] [options] create an extension project
 
 Options:
   -p, --port <number>    WebSocket port (default: 7878, or ROXUM_DEV_PORT)
@@ -22,21 +24,23 @@ Options:
       --token <value>    Pairing token, at least 8 characters (default: random)
       --project <dir>    Extension project folder (default: .)
       --no-watch         Push on connect only, do not rebuild on save
+      --force            With init: overwrite existing files
   -h, --help             Show this help
   -v, --version          Show the version
 `;
 
 export function parseCliArgs(argv: string[]): CliOptions {
-  const { values } = parseArgs({
+  const { values, positionals } = parseArgs({
     args: argv,
     strict: true,
-    allowPositionals: false,
+    allowPositionals: true,
     options: {
       port: { type: "string", short: "p" },
       host: { type: "string" },
       token: { type: "string" },
       project: { type: "string" },
       "no-watch": { type: "boolean" },
+      force: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
     },
@@ -58,7 +62,9 @@ export function parseCliArgs(argv: string[]): CliOptions {
     token: values.token,
     project: values.project ?? ".",
     watch: !values["no-watch"],
+    force: values.force ?? false,
     help: values.help ?? false,
     version: values.version ?? false,
+    positionals,
   };
 }

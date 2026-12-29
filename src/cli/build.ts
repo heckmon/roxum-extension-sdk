@@ -63,7 +63,7 @@ async function bundle(entry: string): Promise<string> {
     format: "esm",
     platform: "neutral",
     target: "es2020",
-    external: ["roxum"],
+    external: ["roxum", "tjs:*"],
     write: false,
     logLevel: "silent",
   });

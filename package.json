@@ -4,20 +4,23 @@
   "type": "module",
   "types": "dist/index.d.ts",
   "files": ["dist"],
+  "publishConfig": { "access": "public" },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.cli.json",
     "build": "rm -rf dist && bun run build:cli && bun run build:types",
     "build:cli": "bun build src/cli/roxum-dev.ts --outdir dist/cli --target node --external ws --external esbuild",
-    "build:types": "tsc -p tsconfig.json"
+    "build:types": "tsc -p tsconfig.json && shx cp src/ambient.d.ts src/txiki.d.ts dist/",
+    "prepublishOnly": "bun run typecheck && bun run build"
   },
   "dependencies": {
     "esbuild": "^0.28.2",
     "ws": "^8.23.4"
   },
   "devDependencies": {
+    "@types/bun": "*",
     "@types/node": "*",
     "@types/ws": "*",
-    "@types/bun": "*",
+    "shx": "^0.4.0",
     "typescript": "^7.0.2"
   }
 }
