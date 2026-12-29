@@ -17,6 +17,7 @@ export interface CliOptions {
 export const HELP = `Usage:
   roxum-dev [options]            serve and push the project in --project
   roxum-dev init [dir] [options] create an extension project
+  roxum-dev build [options]      write the dist/ bundle for the project in --project
 
 Options:
   -p, --port <number>    WebSocket port (default: 7878, or ROXUM_DEV_PORT)

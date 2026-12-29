@@ -23,6 +23,7 @@ export async function initProject(dirArg: string | undefined, force: boolean): P
       type: "module",
       scripts: {
         typecheck: "tsc -p tsconfig.json --noEmit",
+        build: "tsc -p tsconfig.json --noEmit && roxum-dev build --project .",
         dev: "roxum-dev --project .",
       },
       roxum: {
@@ -86,7 +87,7 @@ export function deactivate() {}
     "panels/styles.css": `body { font: 13px system-ui, sans-serif; color: #ddd; background: transparent; }\n`,
     "panels/main.js": `window.onRoxumMessage = (raw) => {\n  console.log(raw);\n};\n`,
 
-    ".gitignore": "node_modules\ndist\n",
+    ".gitignore": "node_modules\n",
   };
 
   for (const [rel, content] of Object.entries(files)) {

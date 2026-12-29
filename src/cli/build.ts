@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { readFile, readdir } from "node:fs/promises";
-import { extname, join, posix } from "node:path";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { dirname, extname, join, posix } from "node:path";
 import * as esbuild from "esbuild";
 import type { InstallFile } from "../protocol";
 
@@ -54,6 +54,23 @@ export async function buildExtension(projectDir: string): Promise<BuildResult> {
   }
 
   return { id, files };
+}
+
+export async function writeBundle(projectDir: string): Promise<string> {
+  const result = await buildExtension(projectDir);
+
+  const manifest = JSON.parse(
+    await readFile(join(projectDir, "package.json"), "utf8"),
+  ) as Manifest;
+  const mainPath = posix.normalize(manifest.main);
+
+  const bundle = result.files.find((file) => file.path === mainPath);
+  if (!bundle) throw new Error(`bundle for "${mainPath}" was not produced`);
+
+  const target = join(projectDir, mainPath);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, bundle.content, "utf8");
+  return target;
 }
 
 async function bundle(entry: string): Promise<string> {

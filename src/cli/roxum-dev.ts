@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { CLI_VERSION, HELP, parseCliArgs } from "./args";
+import { resolve } from "node:path";
+import { writeBundle } from "./build";
 import { initProject } from "./init";
 import { run } from "./run";
 
@@ -24,6 +26,16 @@ async function main(): Promise<void> {
   }
 
   const [command, target, ...extra] = options.positionals;
+
+  if (command === "build") {
+    if (target !== undefined || extra.length > 0) {
+      console.error("roxum-dev: build takes no positional arguments; use --project <dir>");
+      process.exit(2);
+    }
+    const output = await writeBundle(resolve(options.project));
+    console.log(`[roxum-dev] built ${output}`);
+    return;
+  }
 
   if (command === "init") {
     if (extra.length > 0) {

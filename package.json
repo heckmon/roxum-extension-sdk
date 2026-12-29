@@ -1,6 +1,6 @@
 {
   "name": "@roxum/extension-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Types, dev server and CLI for building Roxum IDE extensions",
   "license": "MIT",
   "type": "module",
