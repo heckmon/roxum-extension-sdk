@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "bun"],
+    "noEmit": true,
+    "rootDir": ".",
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "declarationDir": null
+  },
+  "include": ["src/cli", "src/protocol.ts"],
+  "exclude": []
+}

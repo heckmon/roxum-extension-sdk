@@ -7,8 +7,12 @@ Create, develop, and publish your own extensions to the [Roxum Extensions](https
 - [Developing documentation](https://heckmon.github.io/roxum-ide/extension/developing)
 - [Publishing documentation](https://heckmon.github.io/roxum-ide/extension/publishing)
 
-## Runtime
+### Installation
 
-Roxum extensions run on [txiki.js](https://github.com/saghul/txiki.js), a lightweight JavaScript runtime powered by QuickJS.
+```sh
+npm i -D @roxum/extension-sdk
+```
 
-The runtime provides JavaScript APIs and built-in modules supported by txiki.js. Roxum also exposes its own extension APIs for interacting with the editor and the IDE.
+### Runtime
+
+Roxum extensions run on [txiki.js](https://github.com/saghul/txiki.js), a lightweight JavaScript runtime powered by QuickJS. So node APIs like `node:fs` aren't available, should be used the corresponding txiki.js APIs.
