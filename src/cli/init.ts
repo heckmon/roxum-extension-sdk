@@ -1,8 +1,12 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 
-const SDK_VERSION = "^0.1.0";
+const pkg = JSON.parse(
+  readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
+) as { version: string };
+
+const SDK_VERSION = `^${pkg.version}`;
 
 export async function initProject(dirArg: string | undefined, force: boolean): Promise<void> {
   const dir = resolve(dirArg ?? ".");
