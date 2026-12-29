@@ -7,11 +7,27 @@ Create, develop, and publish your own extensions to the [Roxum Extensions](https
 - [Developing documentation](https://heckmon.github.io/roxum-ide/extension/developing)
 - [Publishing documentation](https://heckmon.github.io/roxum-ide/extension/publishing)
 
-### Installation
+### Usage
 
 ```sh
-npm i -D @roxum/extension-sdk
+npx @roxum/extension-sdk init <project-name>
 ```
+
+This will generate a template structure.
+```sh
+cd <project-name>
+npm install
+```
+After writing the extension in `src/extension.ts`, run:
+```sh
+npm run build
+```
+
+This will create the `dist/extension.js`.
+**Don't** add the `dist` directory to `.gitignore`
+
+### Publishing
+Publish the extension to the [roxum-extensions](https://github.com/heckmon/roxum-extensions) as per the [docs](https://heckmon.github.io/roxum-ide/extension/publishing).
 
 ### Runtime
 
