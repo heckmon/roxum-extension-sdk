@@ -1,6 +1,11 @@
+import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
-export const CLI_VERSION = "0.1.0";
+const pkg = JSON.parse(
+  readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
+) as { version: string };
+
+export const CLI_VERSION = `^${pkg.version}`;
 
 export interface CliOptions {
   port: number;
