@@ -4,8 +4,8 @@ The Roxum Extension SDK provides APIs for developing extensions for [Roxum](http
 
 Create, develop, and publish your own extensions to the [Roxum Extensions](https://github.com/heckmon/roxum-extensions) registry.
 
-- [Developing documentation](https://heckmon.github.io/roxum-ide/extension/developing)
-- [Publishing documentation](https://heckmon.github.io/roxum-ide/extension/publishing)
+- [Developing documentation](https://heckmon.github.io/roxum-ide/docs/Extension/developing-extensions/working)
+- [Publishing documentation](https://heckmon.github.io/roxum-ide/docs/Extension/publishing)
 
 ### Usage
 
