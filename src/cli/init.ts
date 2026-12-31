@@ -31,6 +31,7 @@ export async function initProject(dirArg: string | undefined, force: boolean): P
         dev: "roxum-dev --project .",
       },
       roxum: {
+        category: "utils",
         contributes: {
           sidebarPanels: [
             { id: `your-name.${name}.panel`, title: name, html: "panels/index.html" },
