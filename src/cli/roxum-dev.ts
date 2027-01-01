@@ -42,7 +42,7 @@ async function main(): Promise<void> {
       console.error("roxum-dev: init takes at most one directory");
       process.exit(2);
     }
-    await initProject(target, options.force);
+    await initProject(target, { force: options.force, template: options.template });
     return;
   }
 

@@ -1,11 +1,7 @@
-import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { TEMPLATE_NAMES } from "./template";
 
-const pkg = JSON.parse(
-  readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
-) as { version: string };
-
-export const CLI_VERSION = `^${pkg.version}`;
+export const CLI_VERSION = "0.1.0";
 
 export interface CliOptions {
   port: number;
@@ -14,6 +10,7 @@ export interface CliOptions {
   project: string;
   watch: boolean;
   force: boolean;
+  template: string;
   help: boolean;
   version: boolean;
   positionals: string[];
@@ -22,7 +19,6 @@ export interface CliOptions {
 export const HELP = `Usage:
   roxum-dev [options]            serve and push the project in --project
   roxum-dev init [dir] [options] create an extension project
-  roxum-dev build [options]      write the dist/ bundle for the project in --project
 
 Options:
   -p, --port <number>    WebSocket port (default: 7878, or ROXUM_DEV_PORT)
@@ -31,6 +27,8 @@ Options:
       --project <dir>    Extension project folder (default: .)
       --no-watch         Push on connect only, do not rebuild on save
       --force            With init: overwrite existing files
+      --template <name>  With init: select a template (default: default)
+                         Available templates: ${TEMPLATE_NAMES.join(", ")}
   -h, --help             Show this help
   -v, --version          Show the version
 `;
@@ -47,6 +45,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
       project: { type: "string" },
       "no-watch": { type: "boolean" },
       force: { type: "boolean" },
+      template: { type: "string" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
     },
@@ -62,6 +61,13 @@ export function parseCliArgs(argv: string[]): CliOptions {
     throw new Error("token must be at least 8 characters");
   }
 
+  const template = values.template ?? "default";
+  if (!(TEMPLATE_NAMES as readonly string[]).includes(template)) {
+    throw new Error(
+      `unknown template "${template}". Available: ${TEMPLATE_NAMES.join(", ")}`,
+    );
+  }
+
   return {
     port,
     host: values.host ?? "0.0.0.0",
@@ -69,6 +75,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     project: values.project ?? ".",
     watch: !values["no-watch"],
     force: values.force ?? false,
+    template,
     help: values.help ?? false,
     version: values.version ?? false,
     positionals,
