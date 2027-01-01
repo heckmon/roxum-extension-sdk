@@ -42,7 +42,7 @@ const panelsTsconfig = JSON.stringify({
   include: ["*.js"],
 }, null, 2) + "\n";
 
-const gitignore = "node_modules\ndist\n";
+const gitignore = "node_modules\n";
 
 function devPackage(name: string, extra: Record<string, unknown> = {}, scripts: Record<string, string> = {}) {
   return JSON.stringify({
@@ -101,7 +101,6 @@ export function deactivate() {}
         version: "0.1.0",
         publisher: "your-name",
         displayName: name,
-        main: "dist/extension.js",
       }, null, 2) + "\n",
     }),
   },
@@ -119,14 +118,13 @@ export function deactivate() {}
 
 export function activate(context: roxum.ExtensionContext) {
   // install must be idempotent: check for the binary before installing it.
-  const server = roxum.lsp.register({
+  roxum.lsp.register({
     fileExtensions: ["c", "cpp", "h"],
     command: "ccls",
     args: [],
     install: "command -v ccls >/dev/null 2>&1 || apk add --no-cache ccls",
     uninstall: "apk del ccls",
   });
-  context.subscriptions.push(server);
 }
 
 export function deactivate() {}
@@ -263,19 +261,18 @@ pre { margin: 0; padding: 12px; white-space: pre-wrap; }
     files: ({ name }) => ({
       "package.json": JSON.stringify({
         name,
-        displayName: "ACME Chat",
+        displayName: "ABCD Chat",
         version: "1.0.0",
-        publisher: "acme",
-        main: "index.js",
+        publisher: "abcdefg",
         roxum: {
           contributes: {
             llmProviders: [
               {
-                id: "acme",
-                displayName: "ACME Chat",
+                id: "abcd",
+                displayName: "ABCD Chat",
                 type: "scripted",
                 baseUrl: "https://api.acme.example/v2",
-                defaultModel: "acme-chat-1",
+                defaultModel: "deepseek-chat-1",
                 requiresApiKey: true,
               },
             ],
@@ -283,6 +280,5 @@ pre { margin: 0; padding: 12px; white-space: pre-wrap; }
         },
       }, null, 2) + "\n",
     }),
-    notes: "llmProviders is not supported by the app yet. This manifest is a draft for the upcoming provider API.",
   },
 };
